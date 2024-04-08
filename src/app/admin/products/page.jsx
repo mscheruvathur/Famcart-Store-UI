@@ -16,7 +16,7 @@ export default async function AdminProducts() {
       <Toolbar>
         <HeaderBreadcrumbs
           admin
-          heading="Categories List"
+          heading="Products List"
           links={[
             {
               name: 'Dashboard',

@@ -56,8 +56,8 @@ export default function ProductRow({ isLoading, row, handleClickOpen }) {
             >
               <BlurImage
                 alt={row?.name}
-                blurDataURL={row?.image.blurDataURL}
-                src={row?.image.url}
+                blurDataURL={row?.logo.blurDataURL}
+                src={row?.logo.url}
                 layout="fill"
                 objectFit="cover"
               />
@@ -93,10 +93,7 @@ export default function ProductRow({ isLoading, row, handleClickOpen }) {
                 'primary.dark'
             }}
           >
-            {(row?.available < 1 && 'Out of stock') ||
-              (row?.available < 20 && 'Low stock') ||
-              (row?.available >= 20 && 'In stock') ||
-              (!row?.available && 'Out of stock')}
+            {row?.status}
           </Label>
         )}
       </TableCell>
