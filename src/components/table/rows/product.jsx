@@ -77,26 +77,17 @@ export default function ProductRow({ isLoading, row, handleClickOpen }) {
           <Skeleton variant="text" />
         ) : (
           <Label
-            variant="filled"
-            sx={{
-              bgcolor:
-                !row?.available ||
-                (row?.available < 1 && 'error.light') ||
-                (row?.available < 20 && 'warning.light') ||
-                (row?.available >= 20 && 'success.light') ||
-                'primary.light',
-              color:
-                !row?.available ||
-                (row?.available < 1 && 'error.dark') ||
-                (row?.available < 20 && 'warning.dark') ||
-                (row?.available >= 20 && 'success.dark') ||
-                'primary.dark'
-            }}
+            variant={'filled'}
+            color={
+              (row?.available < 1 && 'error') ||
+              (row?.available < 20 && 'warning') ||
+              (row?.available >= 20 && 'success') ||
+              'primary'
+            }
           >
             {(row?.available < 1 && 'Out of stock') ||
               (row?.available < 20 && 'Low stock') ||
-              (row?.available >= 20 && 'In stock') ||
-              (!row?.available && 'Out of stock')}
+              (row?.available >= 20 && 'In stock')}
           </Label>
         )}
       </TableCell>
