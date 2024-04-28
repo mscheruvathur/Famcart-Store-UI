@@ -14,7 +14,7 @@ import ShopCard from 'src/components/cards/shop';
 
 export default function ShopComponent() {
   const { data, isLoading } = useQuery(['get-home-shops-all'], () => api.getHomeShops());
-  console.log(data, 'shops');
+
   return (
     <Paper elevation={0}>
       <Stack
@@ -47,25 +47,24 @@ export default function ShopComponent() {
               </Typography>
             )}
           </Grid>
-          {Boolean(data?.data?.length > 7) && (
-            <Button
-              variant="text"
-              color="primary"
-              endIcon={<IoIosArrowForward />}
-              component={NextLink}
-              href={`/shops`}
-              sx={{
-                mt: 3,
-                ml: 'auto',
-                display: 'flex',
-                maxWidth: 100,
-                minWidth: 100
-              }}
-            >
-              View All
-            </Button>
-          )}
         </Box>
+        {Boolean(data?.data?.length > 7) && (
+          <Button
+            variant="text"
+            color="primary"
+            endIcon={<IoIosArrowForward />}
+            component={NextLink}
+            href={`/shops`}
+            sx={{
+              mt: 3,
+              mx: 'auto',
+              display: 'flex',
+              minWidth: 100
+            }}
+          >
+            View All Shops
+          </Button>
+        )}
       </Stack>
     </Paper>
   );

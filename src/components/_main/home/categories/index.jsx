@@ -1,8 +1,10 @@
 'use client';
 // react
 import React from 'react';
+import NextLink from 'next/link';
 // mui
-import { Typography, Grid, Box, Stack, Paper } from '@mui/material';
+import { Typography, Grid, Box, Stack, Paper, Button } from '@mui/material';
+import { IoIosArrowForward } from 'react-icons/io';
 // api
 import * as api from 'src/services';
 import { useQuery } from 'react-query';
@@ -45,6 +47,24 @@ export default function Categories() {
             )}
           </Grid>
         </Box>
+        {Boolean(data?.data?.length > 3) && (
+          <Button
+            variant="text"
+            color="primary"
+            endIcon={<IoIosArrowForward />}
+            component={NextLink}
+            href={`/categories`}
+            sx={{
+              mt: 3,
+              mx: 'auto',
+              display: 'flex',
+
+              minWidth: 100
+            }}
+          >
+            View All Categories
+          </Button>
+        )}
       </Stack>
     </Paper>
   );
