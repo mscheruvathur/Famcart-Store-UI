@@ -52,7 +52,7 @@ export default function ShopComponent() {
           <Grid container spacing={2} justifyContent="center" alignItems="center">
             {(isLoading ? Array.from(new Array(6)) : data?.data).map((inner) => (
               <React.Fragment key={Math.random()}>
-                <Grid item lg={4} md={6} sm={6} xs={12}>
+                <Grid item lg={3} md={4} sm={6} xs={12}>
                   <ShopCard shop={inner} isLoading={isLoading} />
                 </Grid>
               </React.Fragment>
