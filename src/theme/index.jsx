@@ -17,7 +17,7 @@ import createCache from '@emotion/cache';
 import rtlPlugin from 'stylis-plugin-rtl';
 import { prefixer } from 'stylis';
 import * as locales from '@mui/material/locale';
-
+import { CacheProvider } from '@emotion/react';
 ThemeRegistry.propTypes = {
   children: PropTypes.node.isRequired
 };
@@ -46,30 +46,29 @@ export default function ThemeRegistry({ children }) {
     key: dir === 'rtl' ? 'muirtl' : 'css',
     stylisPlugins: dir === 'rtl' ? [prefixer, rtlPlugin] : []
   });
-  const customTheme = React.useMemo(
-    () =>
-      createTheme(
-        {
-          palette: themeMode === 'dark' ? { ...palette.dark, mode: 'dark' } : { ...palette.light, mode: 'light' },
-          direction: dir,
-          typography: typography,
-          shadows: themeMode === 'dark' ? shadows.dark : shadows.light,
-          shape,
-          breakpoints,
-          customShadows: themeMode === 'dark' ? customShadows.light : customShadows.dark
-        },
-        locales[locale]
-      ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [themeMode, locale]
-  );
-  customTheme.components = componentsOverride(customTheme);
+  const customTheme = () =>
+    createTheme(
+      {
+        palette: themeMode === 'dark' ? { ...palette.dark, mode: 'dark' } : { ...palette.light, mode: 'light' },
+        direction: dir,
+        typography: typography,
+        shadows: themeMode === 'dark' ? shadows.dark : shadows.light,
+        shape,
+        breakpoints,
+        customShadows: themeMode === 'dark' ? customShadows.light : customShadows.dark
+      },
+      locales[locale]
+    );
+
+  customTheme.components = componentsOverride(customTheme());
   return (
-    <AppRouterCacheProvider options={{ enableCssLayer: true }} value={styleCache}>
-      <ThemeProvider theme={customTheme}>
-        <CssBaseline />
-        <main dir={dir}>{children}</main>
+    <CacheProvider value={styleCache}>
+      <ThemeProvider theme={customTheme()}>
+        <main dir={dir}>
+          <CssBaseline />
+          {children}
+        </main>
       </ThemeProvider>
-    </AppRouterCacheProvider>
+    </CacheProvider>
   );
 }
