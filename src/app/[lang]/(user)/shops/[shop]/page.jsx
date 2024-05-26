@@ -37,7 +37,7 @@ export default async function Listing({ params }) {
       <Box sx={{ bgcolor: 'background.default' }}>
         <Container fixed>
           <Box mt={3}>
-            <ShopDetailCover isUser data={shopData} isLoading={false} />
+            <ShopDetailCover page="shops" isUser data={shopData} isLoading={false} />
           </Box>
 
           <ProductList shop={shopData} fetchFilters={'getFiltersByShop'} />
