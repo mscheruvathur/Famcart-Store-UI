@@ -30,7 +30,7 @@ const GREY = {
 
 const PRIMARY = {
   light: '#F14B73',
-  main: '#EE1E50',
+  main: '#039448',
   dark: '#BE1840',
   contrastText: '#fff'
 };

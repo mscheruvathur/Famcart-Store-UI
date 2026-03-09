@@ -18,7 +18,7 @@ const nextConfig = {
     PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID
   },
   images: {
-    domains: ['nextall.vercel.app"', 'res.cloudinary.com']
+    domains: ['nextall.vercel.app"', 'res.cloudinary.com', 'farmcart-two.vercel.app', 'www.clipartmax.com']
   }
 };
 
