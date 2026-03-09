@@ -15,7 +15,6 @@ const BestSellingProducs = dynamic(() => import('src/components/_main/home/bestS
 const Banner = dynamic(() => import('src/components/_main/home/banner'));
 const Brands = dynamic(() => import('src/components/_main/home/brands'));
 const TopCollection = dynamic(() => import('src/components/_main/home/top'));
-const Shops = dynamic(() => import('src/components/_main/home/shop'));
 const Compaigns = dynamic(() => import('src/components/_main/home/compaign'));
 const Testimonials = dynamic(() => import('src/components/_main/home/testimonials'));
 const FeaturedProducts = dynamic(() => import('src/components/_main/home/featured'));
@@ -39,7 +38,6 @@ export default function IndexPage() {
       <Banner />
       <Container maxWidth="xl">
         <TopCollection />
-        <Shops />
         <FeaturedProducts />
       </Container>
       <Testimonials />

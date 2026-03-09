@@ -16,10 +16,6 @@
     },
 
     {
-      "title": "Shops",
-      "path": "/shops"
-    },
-    {
       "title": "Compaigns",
       "path": "/compaigns"
     },

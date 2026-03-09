@@ -29,46 +29,46 @@ const GREY = {
 };
 
 const PRIMARY = {
-  light: '#F14B73',
+  light: '#58B875',
   main: '#039448',
-  dark: '#BE1840',
+  dark: '#02753A',
   contrastText: '#fff'
 };
 const SECONDARY = {
-  light: '#609DDE',
-  main: '#2288EB',
-  dark: '#004EA0',
+  light: '#B0D96F',
+  main: '#8FBF49',
+  dark: '#6A9735',
   contrastText: '#fff'
 };
 const INFO = {
-  light: '#85D3F0',
-  main: '#33B5E6',
-  dark: '#2991B8',
+  light: '#8ABCC4',
+  main: '#5FA3AE',
+  dark: '#3F7F88',
   contrastText: '#fff'
 };
 const SUCCESS = {
-  light: '#7DDAC0',
-  main: '#26C196',
-  dark: '#1E9A78',
+  light: '#58B875',
+  main: '#039448',
+  dark: '#02753A',
   contrastText: '#fff'
 };
 const WARNING = {
-  light: '#FAB833',
-  main: '#F9A600',
-  dark: '#C78500',
+  light: '#F7C86C',
+  main: '#F4B343',
+  dark: '#D8982B',
   contrastText: '#fff'
 };
 const ERROR = {
-  light: '#E5342F',
-  main: '#E5342F',
-  dark: '#B72A26',
+  light: '#D86472',
+  main: '#C7384A',
+  dark: '#9F2738',
   contrastText: '#fff'
 };
 
 const GRADIENTS = {
   primary: createGradient(PRIMARY.main, SECONDARY.main),
   info: createGradient(INFO.light, INFO.main),
-  background: 'radial-gradient( #DBEAFF, #F3DFE0,#DBCFF3,#DBEAFF)',
+  background: 'linear-gradient(180deg, #FFFFFF 0%, #EFEFEF 100%)',
   success: createGradient(SUCCESS.light, SUCCESS.main),
   warning: createGradient(WARNING.light, WARNING.main),
   error: createGradient(ERROR.light, ERROR.main)
@@ -111,8 +111,8 @@ const palette = {
   light: {
     ...COMMON,
     divider: GREY[400],
-    text: { primary: GREY[900], secondary: GREY[600], disabled: GREY[500] },
-    background: { paper: GREY[0], default: GREY[100] },
+    text: { primary: '#171717', secondary: '#5C5C5C', disabled: GREY[500] },
+    background: { paper: '#FFFFFF', default: '#EFEFEF' },
     action: { active: GREY[600], ...COMMON.action }
   },
   dark: {

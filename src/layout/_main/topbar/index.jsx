@@ -2,7 +2,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import NextLink from 'next/link';
-import { useSelector } from 'react-redux';
 
 // mui
 import { Toolbar, Container, Stack, useTheme, Link, Divider, Skeleton } from '@mui/material';
@@ -24,7 +23,6 @@ const UserSelect = dynamic(() => import('src/components/select/userSelect'), {
 
 export default function UserTopbar() {
   const theme = useTheme();
-  const { user, isAuthenticated } = useSelector(({ user }) => user);
 
   return (
     <Container maxWidth="xl">
@@ -59,31 +57,6 @@ export default function UserTopbar() {
         </Stack>
         <Stack direction="row" alignItems="center" spacing={1}>
           <UserSelect />
-          {isAuthenticated ? (
-            user.role === 'user' && (
-              <>
-                <Divider orientation="vertical" flexItem />
-                <Link
-                  component={NextLink}
-                  href={isAuthenticated ? '/create-shop' : '/auth/register?redirect=/create-shop'}
-                  sx={{ color: 'text.primary', fontSize: 14 }}
-                >
-                  Become a seller
-                </Link>
-              </>
-            )
-          ) : (
-            <>
-              <Divider orientation="vertical" flexItem />
-              <Link
-                component={NextLink}
-                href={isAuthenticated ? '/create-shop' : '/auth/register?redirect=/create-shop'}
-                sx={{ color: 'text.primary', fontSize: 14 }}
-              >
-                Become a seller
-              </Link>
-            </>
-          )}
         </Stack>
       </Toolbar>
     </Container>

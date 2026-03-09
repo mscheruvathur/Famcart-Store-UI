@@ -1,10 +1,4 @@
 // ----------------------------------------------------------------------
-import { Figtree } from 'next/font/google';
-const figtree = Figtree({
-  // weight: ['300', '400', '500', '600', '700', '800', '900'],
-  subsets: ['latin'],
-  display: 'swap'
-});
 function pxToRem(value) {
   return `${value / 16}rem`;
 }
@@ -29,18 +23,18 @@ const typography = {
   fontWeightBold: 700,
   fontWeightExtraBold: 800,
   fontWeightBlack: 900,
-  fontFamily: figtree.style.fontFamily,
+  fontFamily: 'CircularStd, Inter, system-ui, sans-serif',
   h1: {
     fontWeight: 900,
-    lineHeight: 80 / 64,
-    fontSize: pxToRem(40),
-    ...responsiveFontSizes({ sm: 30, md: 58, lg: 64 })
+    lineHeight: 1.05,
+    fontSize: pxToRem(44),
+    ...responsiveFontSizes({ sm: 34, md: 64, lg: 72 })
   },
   h2: {
     fontWeight: 700,
-    lineHeight: 64 / 48,
-    fontSize: pxToRem(32),
-    ...responsiveFontSizes({ sm: 26, md: 44, lg: 48 })
+    lineHeight: 1.1,
+    fontSize: pxToRem(36),
+    ...responsiveFontSizes({ sm: 28, md: 44, lg: 52 })
   },
   h3: {
     fontWeight: 700,

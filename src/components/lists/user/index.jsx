@@ -15,7 +15,6 @@ import { IoIosHeartEmpty } from 'react-icons/io';
 import { LuLayoutDashboard } from 'react-icons/lu';
 import { SlHome } from 'react-icons/sl';
 import { TbUserSquareRounded } from 'react-icons/tb';
-import { CiShop } from 'react-icons/ci';
 
 // styles
 import RootStyled from './styled';
@@ -90,19 +89,7 @@ export default function UserList({ ...props }) {
           </ListItemIcon>
           Vendor Dashboard
         </MenuItem>
-      ) : (
-        <MenuItem
-          onClick={() => {
-            router.push('/create-shop');
-            setOpen(false);
-          }}
-        >
-          <ListItemIcon className="menu-icon">
-            <CiShop />
-          </ListItemIcon>
-          Become a seller
-        </MenuItem>
-      )}
+      ) : null}
       <MenuItem
         onClick={() => {
           setOpen(false);
